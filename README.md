@@ -1,15 +1,15 @@
 <div align="center">
 
 ```
-██████╗  ██████╗ ██████╗  ██████╗ ███████╗██╗   ██╗███████╗███████╗
-██╔══██╗██╔═══██╗██╔══██╗██╔═══██╗██╔════╝╚██╗ ██╔╝██╔════╝██╔════╝
-██████╔╝██║   ██║██████╔╝██║   ██║█████╗   ╚████╔╝ █████╗  ███████╗
-██╔══██╗██║   ██║██╔══██╗██║   ██║██╔══╝    ╚██╔╝  ██╔══╝  ╚════██║
-██║  ██║╚██████╔╝██████╔╝╚██████╔╝███████╗   ██║   ███████╗███████║
-╚═╝  ╚═╝ ╚═════╝ ╚═════╝  ╚═════╝ ╚══════╝   ╚═╝   ╚══════╝╚══════╝
+███████╗███████╗████████╗ █████╗ 
+╚══███╔╝██╔════╝╚══██╔══╝██╔══██╗
+  ███╔╝ █████╗     ██║   ███████║
+ ███╔╝  ██╔══╝     ██║   ██╔══██║
+███████╗███████╗   ██║   ██║  ██║
+╚══════╝╚══════╝   ╚═╝   ╚═╝  ╚═╝
 ```
 
-# 🤖 RoboEyes AI Pet
+# 🤖 Zeta
 
 **A conversational robot pet with expressive animated eyes — powered by a local LLM, MQTT, and an ESP32 OLED display.**
 
@@ -17,6 +17,7 @@
 [![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge)](https://ollama.com)
 [![ESP32](https://img.shields.io/badge/ESP32-Arduino-E7352C?style=for-the-badge&logo=arduino&logoColor=white)](https://arduino.cc)
 [![MQTT](https://img.shields.io/badge/MQTT-Mosquitto-660066?style=for-the-badge)](https://mosquitto.org)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
 
 </div>
 
@@ -24,7 +25,7 @@
 
 ## ✨ What Is This?
 
-RoboEyes is a robot pet that **listens to you and reacts emotionally** — not with words alone, but with expressive, animated eyes on a physical OLED display.
+Zeta is a robot pet that **listens to you and reacts emotionally** — not with words alone, but with expressive, animated eyes on a physical OLED display.
 
 You type something. A local LLM (Mistral Nemo 12B via Ollama) reads it, decides what emotion fits, and fires off eye control commands over MQTT to an ESP32. The ESP32 renders smooth, animated eyes on an SH1106 OLED using the FluxGarage RoboEyes library.
 
@@ -57,7 +58,7 @@ You type "I'm sad today"
 ## 🗂️ Project Structure
 
 ```
-roboeyes-ai-pet/
+zeta/
 │
 ├── 📄 main.py              # LLM chat loop + tool calling
 ├── 📄 tools.py             # eyes_control() — the MQTT publisher
@@ -145,7 +146,7 @@ mosquitto -c C:\mosquitto\mosquitto.conf -v
 
 ```bash
 git clone https://github.com/ycxzml/zeta.git
-cd roboeyes-ai-pet
+cd zeta
 
 python -m venv venv
 venv\Scripts\activate        # Windows
@@ -160,7 +161,7 @@ Create your `.env` file:
 # .env
 
 # MQTT broker IP (your PC's local IP address)
-BROKER_IP=10.131.178.33
+BROKER_IP=YOUR_PC_IP
 PORT=1883
 TOPIC=robot/eyes/control
 
@@ -185,7 +186,7 @@ const char* password = "YOUR_WIFI_PASSWORD";
 3. Edit the MQTT broker IP to match your PC:
 
 ```cpp
-const char* mqtt_server = "10.131.178.33"; // ← your PC's local IP
+const char* mqtt_server = "YOUR_PC_IP"; // ← your PC's local IP
 ```
 
 4. Select your board: **ESP32 Dev Module**
@@ -468,7 +469,14 @@ Key packages:
 
 ## 🪪 License
 
-MIT — do whatever you want with it. Build weird robots.
+This project is licensed under the **GNU General Public License v3.0** — see [LICENSE](./LICENSE) for full terms.
+
+**Why GPL v3?** The ESP32 firmware directly links against [FluxGarage RoboEyes](https://github.com/FluxGarage/RoboEyes), which is GPL v3. Under copyleft rules, any project that incorporates GPL v3 code must also be distributed under GPL v3. The Python side (which has no dependency on RoboEyes) is compatible with GPL v3 and is included under the same license for simplicity.
+
+**What this means for you:**
+- ✅ Use it, modify it, build on it freely
+- ✅ Use it for personal and commercial projects
+- ⚠️ If you distribute a modified version publicly, you must release your source code under GPL v3 as well
 
 ---
 
